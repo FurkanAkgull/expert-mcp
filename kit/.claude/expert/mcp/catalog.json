@@ -1,0 +1,74 @@
+{
+  "about": "MCP catalog of the expert kit. The PM proposes servers from here at /kickoff and /mcp-setup. Kit-owned: extend it in the expertmcp repo so every project gets the entry. Secrets are never written to files: only ${ENV_VAR} placeholders.",
+  "project_servers": {
+    "context7": {
+      "purpose": "Current docs and code examples of libraries, frameworks, SDKs and CLI tools; look them up before writing code that uses them.",
+      "recommend_for": ["all"],
+      "used_by": ["developer", "tester", "project-manager"],
+      "config": { "type": "http", "url": "https://mcp.context7.com/mcp" },
+      "optional_secret": {
+        "env": "CONTEXT7_API_KEY",
+        "how": "for higher rate limits add \"headers\": { \"CONTEXT7_API_KEY\": \"${CONTEXT7_API_KEY}\" } (key from the context7.com dashboard)"
+      },
+      "prerequisites": "none (remote server)"
+    },
+    "github": {
+      "purpose": "GitHub issues, pull requests, code search, releases and reviews.",
+      "recommend_for": ["software-dev", "projects hosted on GitHub"],
+      "used_by": ["project-manager", "developer"],
+      "config": {
+        "type": "http",
+        "url": "https://api.githubcopilot.com/mcp",
+        "headers": { "Authorization": "Bearer ${GITHUB_PERSONAL_ACCESS_TOKEN}" }
+      },
+      "required_secret": {
+        "env": "GITHUB_PERSONAL_ACCESS_TOKEN",
+        "how": "a fine-grained token from github.com/settings/tokens with only the repository permissions the work needs"
+      },
+      "prerequisites": "the token in the environment variable before Claude Code starts",
+      "caution": "pushing, merging, commenting, creating issues or PRs are outward actions: always ask the user first"
+    },
+    "playwright": {
+      "purpose": "Drive a browser (navigate, click, fill, snapshot, screenshot) to explore a web UI, find stable selectors and check flows by hand; no browser extension needed.",
+      "recommend_for": ["ui-automation", "performance"],
+      "used_by": ["tester", "developer"],
+      "config": { "command": "npx", "args": ["-y", "@playwright/mcp@latest", "--isolated"] },
+      "config_windows": { "command": "cmd", "args": ["/c", "npx", "-y", "@playwright/mcp@latest", "--isolated"] },
+      "prerequisites": "Node.js (npx) on PATH; the first start downloads the package (and a browser if none is installed)",
+      "caution": "a browser on a shared environment is a live resource: one agent at a time; each sign-in counts toward single-session and rate limits"
+    },
+    "prompts-chat": {
+      "purpose": "Community library of prompts, agent skills and bots (prompts.chat).",
+      "recommend_for": [],
+      "used_by": ["project-manager"],
+      "config": { "type": "http", "url": "https://prompts.chat/api/mcp" },
+      "optional_secret": {
+        "env": "PROMPTS_CHAT_API_KEY",
+        "how": "only needed to save items; see prompts.chat/settings and the server's docs for the header"
+      },
+      "prerequisites": "none (remote server)"
+    }
+  },
+  "built_in": {
+    "claude-in-chrome": {
+      "purpose": "Control the user's real Chrome with their own sign-ins: manual checks, console and network logs, GIF recordings.",
+      "recommend_for": ["ui-automation"],
+      "used_by": ["tester"],
+      "enable": "install the 'Claude in Chrome' extension in Chrome, then start Claude Code with `claude --chrome` (or run /chrome inside a session)",
+      "caution": "never click things that open alert / confirm dialogs; close the tab before automated runs on single-session apps"
+    },
+    "ide": {
+      "purpose": "Diagnostics and code execution of the connected IDE.",
+      "enable": "automatic when Claude Code runs inside VS Code or a JetBrains IDE"
+    }
+  },
+  "connectors": {
+    "about": "claude.ai connectors belong to the user's Claude account (claude.ai > Settings > Connectors). They cannot be installed from files; each teammate connects their own. Record the ones the project relies on in the profile.",
+    "examples": {
+      "Gmail": "read notification e-mails the product sends (e.g. check that an alert e-mail arrived); never send mail without asking",
+      "Claude Docs": "documents and reports shared with the team",
+      "Context7": "same docs service as the context7 server; one of the two is enough",
+      "GitHub, Google Drive, Slack, Jira, ...": "when the team's work lives there"
+    }
+  }
+}

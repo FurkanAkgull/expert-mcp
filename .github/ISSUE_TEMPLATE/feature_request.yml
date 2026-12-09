@@ -1,0 +1,22 @@
+name: Feature or pack request
+description: Suggest a new rule, skill, pack or MCP catalog entry.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve?
+      description: The situation in a real project where the kit fell short.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What the kit should do instead, and where it belongs (EXPERT.md, an agent, a skill, a pack, the MCP catalog).
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

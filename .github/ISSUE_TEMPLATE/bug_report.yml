@@ -1,0 +1,52 @@
+name: Bug report
+description: The installer or the kit does something wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please remove any secrets, tokens, internal URLs or customer data before posting.
+  - type: input
+    id: version
+    attributes:
+      label: Kit version
+      description: The content of `.claude/expert/VERSION` in your project (or the release you cloned).
+      placeholder: 2.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - install.ps1
+        - install.sh
+        - kickoff / project-manager
+        - developer or tester agent
+        - a skill (/standup, /pause, /resume-work, /triage, /mcp-setup, ...)
+        - a pack
+        - MCP catalog
+        - documentation
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, shell and version (e.g. Windows 11 + PowerShell 5.1, macOS 15 + bash 3.2), Claude Code version.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The exact command or what you said to the agent.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+      description: What you expected, what happened instead, and the relevant output.
+    validations:
+      required: true
